@@ -5936,7 +5936,8 @@ const translations = {
     'themes.delete.error': 'Failed to delete theme. Please try again.',
     'themes.delete.usages.loading': 'Checking affected resources…',
     'themes.delete.usages.none': 'No applications are currently using this theme.',
-    'themes.delete.usages.title': 'The following applications will revert to the default theme:',
+    'themes.delete.usages.title':
+      'This theme cannot be deleted while these resources use it. Remove it from them first:',
     'themes.delete.usages.more': '+{{count}} more',
     'layouts.section.title': 'Layouts',
     'layouts.errors.create_failed.message': 'Failed to create layout. Please try again.',
@@ -6067,6 +6068,7 @@ const translations = {
     'errors.THM-1015': 'A theme with the same handle already exists.',
     'errors.THM-1016': 'The theme handle is required.',
     'errors.THM-1017': 'The theme handle cannot be changed after creation.',
+    'errors.THM-1021': 'The theme cannot be deleted because {{dependencies}} use it. Remove it from them first.',
     'errors.LAY-1001': 'The provided layout data is invalid.',
     'errors.LAY-1002': 'The provided layout ID is invalid.',
     'errors.LAY-1003': 'The requested layout was not found.',
@@ -6082,6 +6084,7 @@ const translations = {
     'errors.LAY-1016': 'A layout with the same handle already exists.',
     'errors.LAY-1017': 'The layout handle is required.',
     'errors.LAY-1018': 'The layout handle cannot be changed after creation.',
+    'errors.LAY-1022': 'The layout cannot be deleted because {{dependencies}} use it. Remove it from them first.',
   },
 
   // ============================================================================
