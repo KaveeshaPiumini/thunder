@@ -1,7 +1,7 @@
 # SDK Development Specification
 
 - **Status:** Draft
-- **Version:** 0.18
+- **Version:** 0.19
 - **Related documents:**
   [threat-model.md](threat-model.md),
   [#5305](https://github.com/thunder-id/thunderid/issues/5305),
@@ -1146,9 +1146,11 @@ Requirements:
    operations they use. Each one MUST be usable alone, so an application composes its own
    console from them. The application owns navigation between them: no management component renders
    an app shell, a menu, or routes. Actions that change data, such as delete or edit, MUST be
-   off unless the application turns them on, and a delete MUST ask for confirmation. An error
-   from the server MUST be shown as a translated message for its kind, never as the server's
-   own text.
+   off unless the application turns them on, and a delete MUST ask for confirmation. In a
+   component's own rendering, removing a role assignment (`RoleAssignments`) or a group member
+   (`GroupMembers`) MUST also ask for confirmation, naming the assignee or the member. A custom
+   render receives the remove action and owns its confirmation. An error from the server MUST be
+   shown as a translated message for its kind, never as the server's own text.
 7. Every component, the unstyled variant and the connected one alike, MUST accept an optional
    custom render that replaces its built-in presentation while the component keeps its data
    loading, state and actions. The mechanism is the platform's idiom: a `children` function in
@@ -2116,8 +2118,9 @@ users control of their agents without touching what the organization decided.
 - **AC12.4:** Given an agent the organization alone holds suspended, when its details are
   shown to the owner, then they offer Suspend and not Unsuspend; given one the owner holds
   suspended, they offer Unsuspend.
-- **AC12.5:** Given a delete, suspend, or suspend-all action in a component's own rendering,
-  when the user picks it, then no request is sent until the user confirms.
+- **AC12.5:** Given a delete, suspend, suspend-all, role assignment removal, or group member
+  removal action in a component's own rendering, when the user picks it, then no request is sent
+  until the user confirms.
 - **AC12.6:** Given a 403 or a 404 response, when the operation fails, then the two surface as
   distinct error codes.
 
@@ -2211,3 +2214,4 @@ without reverse engineering the product's API calls.
 | 0.16 | 2026-12-07 | Each SDK repository takes its own vulnerability reports: a `SECURITY.md` pointing to its Security Advisories page with private vulnerability reporting enabled, and the `handle-security-report` and `sdk-security-review` agent skills. |
 | 0.17 | 2026-12-07 | `baseUrl` is optional in redirect mode when `endpoints.wellKnown` names a standard OpenID Connect provider's discovery document, for sign-in without a ThunderID server (AC4.6c, AC4.6d). |
 | 0.18 | 2026-12-14 | The Admin Console is removed, so the Console and Gate are the product frontends named. |
+| 0.19 | 2026-12-16 | Removing a role assignment or a group member in a management component's own rendering asks for confirmation, naming the assignee or the member, and a custom render owns that confirmation (UI requirement 6, AC12.5). |
